@@ -21,6 +21,22 @@
       transition: opacity 0.8s ease;
     }
     #loading.hide { opacity: 0; pointer-events: none; }
+    #brand {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-size: clamp(32px, 10vw, 100px);
+      font-weight: 800;
+      letter-spacing: clamp(8px, 2vw, 20px);
+      color: rgba(255,255,255,0.04);
+      pointer-events: none;
+      z-index: 0;
+      text-transform: uppercase;
+      font-family: system-ui, sans-serif;
+      animation: brandPulse 6s ease-in-out infinite;
+    }
+    @keyframes brandPulse {
+      0%, 100% { opacity: 0.04; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.08; transform: translate(-50%, -50%) scale(1.02); }
+    }
     #info {
       position: fixed; bottom: 30px; left: 0; right: 0;
       text-align: center;
@@ -234,6 +250,7 @@ setTimeout(() => {
 }, 800);
 </script>
 
+<div id="brand">XOLERIC</div>
 <div id="info">Sichqoncha bilan aylantiring</div>
 
 </body>
